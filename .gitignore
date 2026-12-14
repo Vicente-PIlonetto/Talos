@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+TestResults/
+dist/
+reports/
+*.trx
+*.pdb
+*Gerenciador de Impressora.txt
