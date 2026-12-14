@@ -28,11 +28,11 @@ Durante a implementação, a compilação WPF identificou um evento de mouse ref
 
 Uma tentativa exploratória de inicialização com Wine revelou uma exceção de binding na tela de histórico: a propriedade somente leitura `HistoryDetail` recebia binding bidirecional. O binding foi ajustado para leitura unidirecional, assim como `NetworkResultText`. Após nova compilação e publicação, o processo permaneceu ativo por 20 segundos no Wine, sem repetir a exceção. Isso não constitui validação de interface em Windows.
 
-Os 38 testes de núcleo usam fixtures e mocks multiplataforma. Os três testes de integração consultam o inventário e a API nativa do Spooler no runner Windows e verificam a recusa de reiniciar um dispositivo não USB. Eles não executam reparo e não substituem uma validação com impressora física. `package.bat` e `publish.bat` foram executados no pipeline; `build.bat`, `build.ps1` e `test.bat` ainda não foram executados separadamente. A automação WPF foi executada no runner Windows, não no ambiente Linux local.
+Os 38 testes de núcleo usam fixtures e mocks multiplataforma. Os três testes de integração consultam o inventário e a API nativa do Spooler no runner Windows e verificam a recusa de reiniciar um dispositivo não USB. Eles não executam reparo e não substituem uma validação com impressora física. `build.bat`, `build.ps1`, `test.bat`, `publish.bat` e `package.bat` passaram no pipeline Windows. A automação WPF foi executada no runner Windows, não no ambiente Linux local.
 
 ## Execução Windows e Linux no GitHub Actions
 
-Execução final: [Build and test #49315027014](https://github.com/Vicente-PIlonetto/Talos/actions/runs/49315027014), concluída com sucesso em 2026-12-14.
+Execução com todos os scripts: [Build and test #49334799426](https://github.com/Vicente-PIlonetto/Talos/actions/runs/49334799426), concluída com sucesso em 2026-12-14.
 
 | Verificação | Resultado |
 |---|---|
@@ -43,7 +43,8 @@ Execução final: [Build and test #49315027014](https://github.com/Vicente-PIlon
 | Windows, builds Debug e Release | Concluídos |
 | Windows, publicação `win-x64` self-contained | Concluída |
 | Windows, automação de interface | Janela criada; 14 telas abertas; modos Automático, Claro e Escuro selecionados |
+| Windows, scripts `build.bat`, `build.ps1`, `test.bat` | Concluídos, com códigos de saída zero |
 | Windows, `package.bat` e NSIS | Concluídos; ZIP portátil e `TalosSetup.exe` publicados como artefatos |
 | Integridade dos artefatos baixados | `7z t` aprovado para ZIP portátil e instalador |
 
-Os TRX da execução final e os pacotes baixados estão em `dist/ci-final`. Uma execução anterior do teste de interface falhou porque o Windows PowerShell 5.1 interpretou incorretamente os acentos de um script sem marca de codificação UTF-8. O script foi corrigido e a execução final passou. Essa falha não foi ignorada nem desabilitada.
+Os TRX e os pacotes da execução anterior aprovada estão em `dist/ci-final`; os da execução com todos os scripts ficam em `dist/ci-49334799426`. Uma execução anterior do teste de interface falhou porque o Windows PowerShell 5.1 interpretou incorretamente os acentos de um script sem marca de codificação UTF-8. O script foi corrigido e as execuções seguintes passaram. Essa falha não foi ignorada nem desabilitada.
