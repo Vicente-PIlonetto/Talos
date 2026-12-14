@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Windows.Forms
@@ -33,6 +33,7 @@ try {
     }
     Write-Host 'As 14 telas foram abertas pela automação de interface.'
     $settingsTab = @($items | Where-Object { $_.Current.Name -eq 'Configurações' })[0]
+    if ($null -eq $settingsTab) { throw 'A aba Configurações não foi localizada.' }
     $settingsTab.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
     $theme = $window.FindFirst([System.Windows.Automation.TreeScope]::Descendants,
         [System.Windows.Automation.PropertyCondition]::new($idProperty, 'ThemeSelector'))
