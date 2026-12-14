@@ -30,6 +30,7 @@ jobs:
       - run: dotnet test Talos.sln -c Debug --no-build -m:1 --logger "trx;LogFileName=debug.trx"
       - run: dotnet build Talos.sln -c Release --no-restore -m:1
       - run: dotnet test Talos.sln -c Release --no-build -m:1 --logger "trx;LogFileName=release.trx"
+      - run: dotnet test tests/Talos.Integration.Tests/Talos.Integration.Tests.csproj -c Release --no-build --logger "trx;LogFileName=integration-windows.trx"
       - run: dotnet publish src/Talos.App/Talos.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -m:1
       - run: powershell.exe -NoProfile -File scripts/smoke-windows.ps1
       - run: choco install nsis --no-progress -y
@@ -46,4 +47,6 @@ jobs:
         if: always()
         with:
           name: windows-test-results
-          path: tests/Talos.Core.Tests/TestResults/*.trx
+          path: |
+            tests/Talos.Core.Tests/TestResults/*.trx
+            tests/Talos.Integration.Tests/TestResults/*.trx
