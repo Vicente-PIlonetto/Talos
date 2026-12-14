@@ -1,10 +1,10 @@
 # Relatório de testes
 
-Ambiente de desenvolvimento: Arch Linux x64, .NET SDK 10.0.114. Os testes de `Talos.Core` rodam em Linux. A compilação WPF usa `EnableWindowsTargeting`. O executável e o instalador foram gerados para win-x64, sem execução gráfica em Windows neste ambiente.
+Ambiente local: Arch Linux x64, .NET SDK 10.0.114. A compilação WPF usa `EnableWindowsTargeting`. A validação Windows foi executada no runner `windows-latest` do GitHub Actions.
 
 Cobertura automatizada inclui parsing de VID/PID, porta USB ausente, associação incorreta, filho USBPRINT ausente, dispositivo desconectado, Spooler parado, driver ausente, proteção de porta de outro dispositivo, recuperação POS-80C, falha de comando, timeout, cancelamento, validação final, relatório, configurações, tema e teste de rede com ping sem resposta.
 
-Pendente em ambiente Windows: inicialização e navegação WPF, temas e DPI, execução dos scripts `.bat`/`.ps1`, APIs de impressão, eventos, PnPUtil, instalador, impressão física e hardware POS-80C/Epson/Argox. O pipeline inclui um teste de inicialização que exige a criação da janela principal. O pipeline Windows só poderá ser validado após o código estar no repositório remoto.
+Pendente: inspeção visual de contraste e legibilidade, alterações do tema do Windows durante a execução, DPI 100/125/150%, resoluções 1366×768 e 1920×1080, menus de contexto e diálogos, execução de reparos administrativos, instalação e desinstalação efetiva do instalador, impressão física e hardware POS-80C/Epson/Argox. A automação de interface testa abertura e seleção, sem verificar visualmente o resultado de cada tema.
 
 O aviso NU1900 durante restore/build indica que a consulta de vulnerabilidades do NuGet não pôde acessar o índice remoto; não representa aprovação de segurança dos pacotes.
 
@@ -28,4 +28,22 @@ Durante a implementação, a compilação WPF identificou um evento de mouse ref
 
 Uma tentativa exploratória de inicialização com Wine revelou uma exceção de binding na tela de histórico: a propriedade somente leitura `HistoryDetail` recebia binding bidirecional. O binding foi ajustado para leitura unidirecional, assim como `NetworkResultText`. Após nova compilação e publicação, o processo permaneceu ativo por 20 segundos no Wine, sem repetir a exceção. Isso não constitui validação de interface em Windows.
 
-Os 38 testes são unitários e de fluxo com fixtures/mocks multiplataforma. Não há teste de integração executado em Windows nem teste físico de impressora. Os scripts de build Windows e o teste de inicialização do pipeline não foram executados localmente, pois o ambiente é Linux. Houve apenas a tentativa exploratória de inicialização por Wine descrita acima.
+Os 38 testes de núcleo usam fixtures e mocks multiplataforma. Os três testes de integração consultam o inventário e a API nativa do Spooler no runner Windows e verificam a recusa de reiniciar um dispositivo não USB. Eles não executam reparo e não substituem uma validação com impressora física. `package.bat` e `publish.bat` foram executados no pipeline; `build.bat`, `build.ps1` e `test.bat` ainda não foram executados separadamente. A automação WPF foi executada no runner Windows, não no ambiente Linux local.
+
+## Execução Windows e Linux no GitHub Actions
+
+Execução final: [Build and test #49315027014](https://github.com/Vicente-PIlonetto/Talos/actions/runs/49315027014), concluída com sucesso em 2026-12-14.
+
+| Verificação | Resultado |
+|---|---|
+| Linux, `Talos.Core.Tests` Release | 38 aprovados, 0 reprovados, 0 ignorados |
+| Windows, solution Debug | 38 testes de núcleo + 3 de integração aprovados; 0 reprovados, 0 ignorados |
+| Windows, solution Release | 38 testes de núcleo + 3 de integração aprovados; 0 reprovados, 0 ignorados |
+| Windows, integração Release explícita | 3 aprovados, 0 reprovados, 0 ignorados |
+| Windows, builds Debug e Release | Concluídos |
+| Windows, publicação `win-x64` self-contained | Concluída |
+| Windows, automação de interface | Janela criada; 14 telas abertas; modos Automático, Claro e Escuro selecionados |
+| Windows, `package.bat` e NSIS | Concluídos; ZIP portátil e `TalosSetup.exe` publicados como artefatos |
+| Integridade dos artefatos baixados | `7z t` aprovado para ZIP portátil e instalador |
+
+Os TRX da execução final e os pacotes baixados estão em `dist/ci-final`. Uma execução anterior do teste de interface falhou porque o Windows PowerShell 5.1 interpretou incorretamente os acentos de um script sem marca de codificação UTF-8. O script foi corrigido e a execução final passou. Essa falha não foi ignorada nem desabilitada.

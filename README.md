@@ -43,7 +43,7 @@ No Windows, `build.bat`, `build.ps1`, `test.bat`, `publish.bat` e `package.bat` 
 
 ## Arquitetura
 
-`Talos.Core` contém modelos, diagnóstico, recuperação, relatórios, rede e configurações sem dependência de WPF. `Talos.Windows` consulta o Spooler via API nativa e usa PowerShell 5.1/PnPUtil para inventário e ações específicas. `Talos.App` contém a interface WPF e a composição das dependências. Os testes multiplataforma ficam em `tests/Talos.Core.Tests`.
+`Talos.Core` contém modelos, diagnóstico, recuperação, relatórios, rede e configurações sem dependência de WPF. `Talos.Windows` consulta o Spooler via API nativa e usa PowerShell 5.1/PnPUtil para inventário e ações específicas. `Talos.App` contém a interface WPF e a composição das dependências. Os testes multiplataforma ficam em `tests/Talos.Core.Tests`; as consultas de integração Windows ficam em `tests/Talos.Integration.Tests`.
 
 ## Limitações conhecidas
 
