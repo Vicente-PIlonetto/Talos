@@ -26,4 +26,6 @@ Os testes TRX estão em `reports/debug` e `reports/release`. O ZIP portátil est
 
 Durante a implementação, a compilação WPF identificou um evento de mouse referenciado na classe incorreta; foi corrigido e recompilado. A primeira compilação NSIS identificou `SetRegView` fora de seção; foi movido para as seções apropriadas. Não restaram erros de compilação conhecidos.
 
-Os 38 testes são unitários e de fluxo com fixtures/mocks multiplataforma. Não há teste de integração executado em Windows nem teste físico de impressora. Os scripts de build Windows e o teste de inicialização do pipeline não foram executados localmente, pois o ambiente é Linux. A interface não foi executada neste ambiente.
+Uma tentativa exploratória de inicialização com Wine revelou uma exceção de binding na tela de histórico: a propriedade somente leitura `HistoryDetail` recebia binding bidirecional. O binding foi ajustado para leitura unidirecional, assim como `NetworkResultText`. Após nova compilação e publicação, o processo permaneceu ativo por 20 segundos no Wine, sem repetir a exceção. Isso não constitui validação de interface em Windows.
+
+Os 38 testes são unitários e de fluxo com fixtures/mocks multiplataforma. Não há teste de integração executado em Windows nem teste físico de impressora. Os scripts de build Windows e o teste de inicialização do pipeline não foram executados localmente, pois o ambiente é Linux. Houve apenas a tentativa exploratória de inicialização por Wine descrita acima.
